@@ -15,7 +15,7 @@
  *   CYSECIN_API_KEY   Optional free API key for high-volume Laya inference
  */
 
-import { CysecInLibraryClient } from '../sdk/cysecin-library.mjs';
+import { CysecInLibraryClient } from '../src/cysecin-library.mjs';
 
 function parseArgs(argv) {
   const args = { _: [] };
