@@ -1,0 +1,50 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "CysecIn Library Reference Agent",
+  "description": "Authoritative, read-only U.S. cybersecurity reference agent by CysecIn LLC (St. Petersburg, FL). Queries 24,759 verified cybersecurity resources, 82 spec-sheet-sourced product comparison categories, regulatory applicability, and Open FAIR cyber incident cost ranges. Zero visitor tracking; no vendor pay-to-play.",
+  "url": "https://api.cysecin.com/api/v1",
+  "provider": {
+    "organization": "CysecIn LLC",
+    "url": "https://www.cysecin.com"
+  },
+  "version": "1.0.0",
+  "documentationUrl": "https://www.cysecin.com/llms.txt",
+  "openapiUrl": "https://api.cysecin.com/api/v1/openapi.json",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "authentication": {
+    "schemes": ["none", "apiKey"],
+    "note": "Catalog search, rules lookup, comparison, and CRQ cost estimation are public and free. High-volume Laya inference supports optional free API keys via X-CysecIn-Key."
+  },
+  "defaultInputModes": ["application/json", "text/plain"],
+  "defaultOutputModes": ["application/json", "text/markdown"],
+  "skills": [
+    {
+      "id": "search_library",
+      "name": "Search CysecIn Library",
+      "description": "Search 24,759 verified cybersecurity frameworks, CIS/STIG/SCuBA hardening guides, free government help, schools, scholarships, careers, and security products.",
+      "tags": ["cybersecurity", "frameworks", "cis-benchmarks", "stig", "careers"]
+    },
+    {
+      "id": "find_regulations",
+      "name": "Find Applicable Cyber Regulations",
+      "description": "Determine which U.S. and international cybersecurity laws, contracts, and frameworks apply to a business, agency, or household profile.",
+      "tags": ["compliance", "hipaa", "cmmc", "pci", "nist", "fedramp"]
+    },
+    {
+      "id": "compare_products",
+      "name": "Compare Cybersecurity Products & Build RFP Packs",
+      "description": "Rank or compare security products across 82 topics from verifiable vendor spec sheets and public U.S. registers, surfacing unanswered questions to ask each maker.",
+      "tags": ["vendor-comparison", "rfp", "procurement", "fedramp"]
+    },
+    {
+      "id": "estimate_cyber_cost",
+      "name": "Estimate Cyber Incident Cost (Open FAIR)",
+      "description": "Run deterministic Open FAIR + NIST IR 8286A Monte Carlo loss exposure estimates grounded in published U.S. actuarial reports.",
+      "tags": ["crq", "open-fair", "risk-quantification", "nist-8286a"]
+    }
+  ]
+}

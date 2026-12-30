@@ -1,0 +1,203 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CysecIn Library Public API",
+    "version": "1.0.0",
+    "description": "Read-only, zero-tracking cybersecurity catalog, regulatory lookup, verified spec-sheet product comparison, and Open FAIR cyber risk cost API by CysecIn LLC (St. Petersburg, FL). No vendor pay-to-play. Proprietary ranking weights execute strictly server-side.",
+    "contact": {
+      "name": "CysecIn LLC",
+      "url": "https://www.cysecin.com/library",
+      "email": "info@cysecin.com"
+    },
+    "license": {
+      "name": "Apache-2.0 (OpenAPI Spec & Schemas)",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.cysecin.com",
+      "description": "Production CysecIn Library Edge API"
+    },
+    {
+      "url": "http://127.0.0.1:8787",
+      "description": "Local CysecIn Library Preview Server"
+    }
+  ],
+  "paths": {
+    "/api/v1/topics": {
+      "get": {
+        "operationId": "listTopics",
+        "summary": "List all 82 cybersecurity comparison topics",
+        "parameters": [
+          {
+            "name": "area",
+            "in": "query",
+            "schema": { "type": "string" },
+            "description": "Optional area filter (e.g., devices, networks, cloud, identity)"
+          }
+        ],
+        "responses": {
+          "200": { "description": "List of comparison topics with public metadata" }
+        }
+      }
+    },
+    "/api/v1/search": {
+      "get": {
+        "operationId": "searchLibrary",
+        "summary": "Search across CysecIn Library entries (frameworks, CIS/STIG guides, gov help, schools, careers, products)",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string", "minLength": 2 }
+          },
+          {
+            "name": "list",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["frameworks", "models", "benchmarks", "government", "careers", "training", "degrees", "scholarships", "youth", "institutions", "references", "products", "providers"]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 50, "default": 20 }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Matched catalog entries with canonical cysecin.com links" }
+        }
+      }
+    },
+    "/api/v1/rules": {
+      "get": {
+        "operationId": "findRegulations",
+        "summary": "Find U.S. and international cybersecurity laws, regulations, and frameworks that apply to a profile",
+        "parameters": [
+          {
+            "name": "who",
+            "in": "query",
+            "schema": { "type": "string" },
+            "description": "Comma-separated tags (e.g. small,health,cards,dod,fedcon,bank,school,plant)"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "schema": { "type": "string", "enum": ["fw", "reg", "cert", "bench", "model"] }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Applicable rules and frameworks with official source URLs" }
+        }
+      }
+    },
+    "/api/v1/train": {
+      "get": {
+        "operationId": "getTrainResources",
+        "summary": "Query CysecIn Library's Train & Workforce pillar (careers, NICE work roles, certifications, degrees, scholarships, CyberPatriot youth programs, and free government help)",
+        "parameters": [
+          {
+            "name": "bucket",
+            "in": "query",
+            "schema": { "type": "string", "enum": ["careers", "training", "degrees", "scholarships", "youth", "government"], "default": "careers" }
+          },
+          { "name": "q", "in": "query", "schema": { "type": "string" } },
+          { "name": "state", "in": "query", "schema": { "type": "string", "description": "Optional 2-letter U.S. state code (e.g. FL)" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 80, "default": 25 } }
+        ],
+        "responses": {
+          "200": { "description": "Matched Train & Workforce entries with official source URLs" }
+        }
+      }
+    },
+    "/api/library/rank": {
+      "post": {
+        "operationId": "rankOrCompareCategory",
+        "summary": "Rank or compare cybersecurity products in one of 82 topics using server-side CysecIn scoring",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["topic"],
+                "properties": {
+                  "mode": { "type": "string", "enum": ["rank", "compare"], "default": "rank" },
+                  "topic": { "type": "string", "description": "Topic ID (e.g. endpoint, firewalls, siem, mdr)" },
+                  "size": { "type": "string", "enum": ["H", "S", "M", "L"], "default": "S" },
+                  "gov": { "type": "string", "enum": ["", "federal", "state-local-education", "defense-contractor"] },
+                  "ind": { "type": "string" },
+                  "needs": { "type": "array", "items": { "type": "string" } },
+                  "fee": { "type": "string", "enum": ["", "free", "paid"] },
+                  "price": { "type": "boolean" },
+                  "listed": { "type": "boolean" },
+                  "products": { "type": "array", "items": { "type": "string" }, "description": "2 to 4 product IDs when mode=compare" },
+                  "limit": { "type": "integer", "minimum": 1, "maximum": 50, "default": 15 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Ordered products, verifiable spec-sheet facts, and buyer RFP questions" }
+        }
+      }
+    },
+    "/api/v1/cost": {
+      "post": {
+        "operationId": "estimateCyberCost",
+        "summary": "Run deterministic Open FAIR + NIST IR 8286A cyber incident cost Monte Carlo estimate",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mode": { "type": "string", "enum": ["business", "home"], "default": "business" },
+                  "iterations": { "type": "integer", "minimum": 5000, "maximum": 50000, "default": 20000 },
+                  "answers": { "type": "object" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Annualized loss exposure, 1-in-10, 1-in-100, scenario split, and control what-ifs" }
+        }
+      }
+    },
+    "/api/laya": {
+      "post": {
+        "operationId": "matchNeedsWithLaya",
+        "summary": "Map a plain-English description of security needs to matching checkboxes for a topic (nothing stored)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["c", "q"],
+                "properties": {
+                  "c": { "type": "string", "description": "Topic ID" },
+                  "q": { "type": "string", "minLength": 3, "maxLength": 400 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Ticked need keys and normalized share distribution" }
+        }
+      }
+    }
+  }
+}

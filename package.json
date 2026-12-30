@@ -1,0 +1,12 @@
+{
+  "name": "@cysecin/library",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency CLI, Code Mode SDK, Agent Skill (SKILL.md), Chrome WebMCP adapter, and OpenAPI spec for CysecIn Library.",
+  "license": "MIT",
+  "main": "src/cysecin-library.mjs",
+  "bin": {
+    "cysecin": "bin/cysecin.mjs"
+  },
+  "homepage": "https://www.cysecin.com/library"
+}

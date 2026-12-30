@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>CysecIn Library</ShortName>
+  <Description>Search 24,759 verified cybersecurity frameworks, CIS/STIG guides, products, and free government resources.</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Url type="text/html" method="get" template="https://www.cysecin.com/library?q={searchTerms}" />
+  <Url type="application/json" rel="suggestions" template="https://api.cysecin.com/api/v1/search?q={searchTerms}&amp;limit=8" />
+</OpenSearchDescription>
