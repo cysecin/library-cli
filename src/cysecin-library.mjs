@@ -7,7 +7,7 @@
  */
 
 export class CysecInLibraryClient {
-  constructor({ baseUrl = 'https://api.cysecin.com', apiKey = '' } = {}) {
+  constructor({ baseUrl = 'https://www.cysecin.com', apiKey = '' } = {}) {
     this.baseUrl = String(baseUrl).replace(/\/+$/, '');
     this.apiKey = apiKey;
   }
@@ -76,8 +76,22 @@ export class CysecInLibraryClient {
   matchNeeds(topic, text) {
     return this._req('/api/laya', {
       method: 'POST',
-      body: { c: topic, q: text },
+      body: { topic, text },
     });
+  }
+
+  train({ bucket = 'careers', q = '', state = '', limit = 25 } = {}) {
+    const p = new URLSearchParams({ bucket, limit: String(limit) });
+    if (q) p.set('q', q);
+    if (state) p.set('state', state);
+    return this._req(`/api/v1/train?${p}`);
+  }
+
+  settings({ run = '', q = '', limit = 40 } = {}) {
+    const p = new URLSearchParams({ limit: String(limit) });
+    if (run) p.set('run', Array.isArray(run) ? run.join(',') : String(run));
+    if (q) p.set('q', q);
+    return this._req(`/api/v1/settings?${p}`);
   }
 }
 

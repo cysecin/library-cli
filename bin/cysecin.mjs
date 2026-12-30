@@ -11,11 +11,11 @@
  *   cysecin cost --mode business|home [--revenue <band>] [--industry <sector>] [--rdp yes|no] [--json]
  *
  * Environment:
- *   CYSECIN_API_BASE  Override API base URL (default: https://api.cysecin.com)
+ *   CYSECIN_API_BASE  Override API base URL (default: https://www.cysecin.com)
  *   CYSECIN_API_KEY   Optional free API key for high-volume Laya inference
  */
 
-import { CysecInLibraryClient } from '../src/cysecin-library.mjs';
+import { CysecInLibraryClient } from '../sdk/cysecin-library.mjs';
 
 function parseArgs(argv) {
   const args = { _: [] };
@@ -66,7 +66,7 @@ async function main() {
     return;
   }
 
-  const baseUrl = args.api || process.env.CYSECIN_API_BASE || 'https://api.cysecin.com';
+  const baseUrl = args.api || process.env.CYSECIN_API_BASE || 'https://www.cysecin.com';
   const apiKey = process.env.CYSECIN_API_KEY || '';
   const client = new CysecInLibraryClient({ baseUrl, apiKey });
 

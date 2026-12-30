@@ -16,7 +16,7 @@
   },
   "servers": [
     {
-      "url": "https://api.cysecin.com",
+      "url": "https://www.cysecin.com",
       "description": "Production CysecIn Library Edge API"
     },
     {

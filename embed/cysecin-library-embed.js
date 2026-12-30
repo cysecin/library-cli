@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var DEFAULT_API = 'https://api.cysecin.com';
+  var DEFAULT_API = 'https://www.cysecin.com';
   var SITE = 'https://www.cysecin.com';
 
   function esc(s) {

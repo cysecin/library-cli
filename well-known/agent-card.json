@@ -2,14 +2,14 @@
   "protocolVersion": "0.3.0",
   "name": "CysecIn Library Reference Agent",
   "description": "Authoritative, read-only U.S. cybersecurity reference agent by CysecIn LLC (St. Petersburg, FL). Queries 24,759 verified cybersecurity resources, 82 spec-sheet-sourced product comparison categories, regulatory applicability, and Open FAIR cyber incident cost ranges. Zero visitor tracking; no vendor pay-to-play.",
-  "url": "https://api.cysecin.com/api/v1",
+  "url": "https://www.cysecin.com/api/v1",
   "provider": {
     "organization": "CysecIn LLC",
     "url": "https://www.cysecin.com"
   },
   "version": "1.0.0",
   "documentationUrl": "https://www.cysecin.com/llms.txt",
-  "openapiUrl": "https://api.cysecin.com/api/v1/openapi.json",
+  "openapiUrl": "https://www.cysecin.com/api/v1/openapi.json",
   "capabilities": {
     "streaming": false,
     "pushNotifications": false,
